@@ -1,39 +1,242 @@
-<div class="my-gradient">
-<button onclick="openSupabase()">Open Supabase</button>
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<script>
-function openSupabase() {
-  const confirmed = confirm("I'm not a robot — open Supabase?");
-  
-  if (confirmed) {
-    window.open(
-      "https://supabase.com/dashboard/organizations",
-      "_blank"
-    );
-  }
+<title>Database Tools</title>
+
+<style>
+:root {
+  --hue: 120;
+  --sat: 61%;
+  --light: 34%;
 }
-</script>
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+
+  background: linear-gradient(
+    to bottom,
+    hsl(var(--hue), var(--sat), calc(var(--light) + 15%)),
+    hsl(var(--hue), var(--sat), calc(var(--light) + 10%)),
+    hsl(var(--hue), var(--sat), calc(var(--light) + 5%))
+  );
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.buttons {
+  display: flex;
+  gap: 30px;
+}
+
+.big-button {
+  width: 350px;
+  height: 180px;
+
+  border: none;
+  border-radius: 20px;
+
+  background: white;
+  color: #222;
+
+  font-size: 28px;
+  font-weight: bold;
+
+  cursor: pointer;
+
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.big-button:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+}
+
+.popup-overlay {
+  display: none;
+
+  position: fixed;
+  inset: 0;
+
+  background: rgba(0, 0, 0, 0.65);
+
+  justify-content: center;
+  align-items: center;
+
+  z-index: 9999;
+}
+
+.popup {
+  position: relative;
+
+  background: white;
+
+  width: 500px;
+  max-width: 90%;
+
+  padding: 35px;
+
+  border-radius: 18px;
+
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.4);
+
+  text-align: center;
+}
+
+.popup h2 {
+  margin-top: 0;
+  font-size: 30px;
+}
+
+.popup p {
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.close-button {
+  position: absolute;
+
+  top: 10px;
+  right: 15px;
+
+  border: none;
+  background: none;
+
+  font-size: 32px;
+
+  cursor: pointer;
+}
+
+.popup-button {
+  margin-top: 20px;
+
+  padding: 14px 30px;
+
+  border: none;
+  border-radius: 10px;
+
+  background: hsl(
+    var(--hue),
+    var(--sat),
+    var(--light)
+  );
+
+  color: white;
+
+  font-size: 17px;
+  font-weight: bold;
+
+  cursor: pointer;
+}
+
+.popup-button:hover {
+  filter: brightness(1.1);
+}
+</style>
+</head>
+
+<body>
+
+<div class="buttons">
+
+  <button class="big-button" onclick="openSupabasePopup()">
+    Open Supabase
+  </button>
+
+  <button class="big-button" onclick="openPgAdminPopup()">
+    Open pgAdmin
+  </button>
+
 </div>
 
-<button onclick="showPgAdminHelp()">How to open pgAdmin</button>
 
-<div id="pgadminHelp" style="display: none;">
-  <h3>How to open pgAdmin</h3>
-  <ol>
-    <li>Press the <strong>Windows</strong> key.</li>
-    <li>Type <strong>pgAdmin 4</strong>.</li>
-    <li>Click <strong>pgAdmin 4</strong> to open it.</li>
-  </ol>
+<!-- SUPABASE POPUP -->
+
+<div id="supabasePopup" class="popup-overlay">
+
+  <div class="popup">
+
+    <button class="close-button" onclick="closePopups()">×</button>
+
+    <h2>Supabase</h2>
+
+    <p>
+      Open the Supabase dashboard in a new browser tab.
+    </p>
+
+    <button
+      class="popup-button"
+      onclick="window.open(
+        'https://supabase.com/dashboard/organizations',
+        '_blank'
+      )"
+    >
+      Open Supabase
+    </button>
+
+  </div>
+
 </div>
 
-<script>
-function showPgAdminHelp() {
-  const help = document.getElementById("pgadminHelp");
 
-  if (help.style.display === "none") {
-    help.style.display = "block";
-  } else {
-    help.style.display = "none";
-  }
+<!-- PGADMIN POPUP -->
+
+<div id="pgadminPopup" class="popup-overlay">
+
+  <div class="popup">
+
+    <button class="close-button" onclick="closePopups()">×</button>
+
+    <h2>How to open pgAdmin</h2>
+
+    <p>
+      pgAdmin is installed as a desktop application on your PC.
+    </p>
+
+    <ol style="text-align: left; font-size: 18px; line-height: 1.8;">
+      <li>Press the <strong>Windows</strong> key.</li>
+      <li>Type <strong>pgAdmin 4</strong>.</li>
+      <li>Click <strong>pgAdmin 4</strong> to launch it.</li>
+    </ol>
+
+    <button
+      class="popup-button"
+      onclick="closePopups()"
+    >
+      Got it
+    </button>
+
+  </div>
+
+</div>
+
+
+<script>
+
+function openSupabasePopup() {
+  document.getElementById("supabasePopup").style.display = "flex";
 }
+
+function openPgAdminPopup() {
+  document.getElementById("pgadminPopup").style.display = "flex";
+}
+
+function closePopups() {
+  document.getElementById("supabasePopup").style.display = "none";
+  document.getElementById("pgadminPopup").style.display = "none";
+}
+
 </script>
+
+</body>
+</html>
+```
