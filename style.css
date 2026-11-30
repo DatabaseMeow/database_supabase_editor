@@ -1,9 +1,13 @@
+:root {
+  --hue: 120;
+  --sat: 61%;
+  --light: 34%;
+}
 .my-gradient {
   background: linear-gradient(
-    356deg,
-    lighten(#ff7eb3, 5%) 15%,
-    lighten(#d46cd9, 5%) 39%,
-    lighten(#ab5ede, 5%) 85%,
-    lighten(#9b5fd4, 5%) 100%
+    to bottom,
+    hsl(var(--hue), var(--sat), calc(var(--light) + 15%)),
+    hsl(var(--hue), var(--sat), calc(var(--light) + 10%)),
+    hsl(var(--hue), var(--sat), calc(var(--light) + 5%))
   );
 }
