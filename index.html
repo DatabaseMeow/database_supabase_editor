@@ -1,3 +1,16 @@
 <div class="my-gradient">
-<iframe src="https://https://supabase.com/dashboard/organizations" width="1800" height="1200"></iframe>
+<button onclick="openSupabase()">Open Supabase</button>
+
+<script>
+function openSupabase() {
+  const confirmed = confirm("I'm not a robot — open Supabase?");
+  
+  if (confirmed) {
+    window.open(
+      "https://supabase.com/dashboard/organizations",
+      "_blank"
+    );
+  }
+}
+</script>
 </div>
