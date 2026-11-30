@@ -14,3 +14,26 @@ function openSupabase() {
 }
 </script>
 </div>
+
+<button onclick="showPgAdminHelp()">How to open pgAdmin</button>
+
+<div id="pgadminHelp" style="display: none;">
+  <h3>How to open pgAdmin</h3>
+  <ol>
+    <li>Press the <strong>Windows</strong> key.</li>
+    <li>Type <strong>pgAdmin 4</strong>.</li>
+    <li>Click <strong>pgAdmin 4</strong> to open it.</li>
+  </ol>
+</div>
+
+<script>
+function showPgAdminHelp() {
+  const help = document.getElementById("pgadminHelp");
+
+  if (help.style.display === "none") {
+    help.style.display = "block";
+  } else {
+    help.style.display = "none";
+  }
+}
+</script>
